@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz app</title>
+    <link rel="stylesheet" href="quiz.css">
+</head>
+<body>
+    <div class="app">
+        <h1>Simple Quiz</h1>
+        <div class="quiz">
+            <h2 id="question"question goes here></h2>
+            <div id="answer-btn">
+                <button class="btn">answer1</button>
+                <button class="btn">answer2</button>
+                <button class="btn">answer3</button>
+                <button class="btn">answer4</button>
+            </div>
+            <button id="next-btn">Next</button>
+        </div>
+    </div>
+
+
+    <script>
+
+
+        const question = [
+            {
+                question: 'which is largest animal in the world?',
+
+                answer: [
+                     {text: 'Shark', correct: false},
+                    {text: 'Blue Whale', correct: true},
+                    {text: 'Giraffe', correct: false},
+                    {text: 'Elephant', correct: false}
+                 ]},
+                 {
+                     question: 'who is the CEO of Tesla?',
+                 answer: [
+                     {text: 'Jeff Bezos', correct: false},
+                     {text: 'Elon Musk', correct: true},
+                     {text: 'Bill Gates', correct: false},
+                     {text: 'Tony Stark', correct: false}
+                 ]
+                 },
+                 {
+                    question: 'which is the largest country in the world?',
+                 answer: [{
+                     text: 'Russia', correct: true},
+                     {text: 'Canada', correct: false},
+                     {text: 'China', correct: false},
+                     {text: 'USA', correct: false
+                 }]
+                 },
+                 {
+                     question: 'What is the capital of India?',
+                 answer: [
+                     {text: 'Mumbai', correct: false},
+                     {text: 'Chennai', correct: false},
+                     {text: 'New Delhi', correct: true},
+                     {text: 'Kolkata', correct: false}
+                 ]
+             },
+    
+        ];
+
+        const questionElement = document.getElementById('question');
+        const answerbutton = document.getElementById('answer-btn');
+        const nextbutton = document.getElementById('next-btn');
+
+        let currentquestionindex = 0;
+
+        let score = 0;
+
+        function startquiz(){
+            currentquestionindex = 0;
+            score = 0;
+            nextbutton.innerHTML = 'Next';
+            showquestion();
+        }
+
+        function showquestion(){
+            resetstate()
+           let currentquestion = question[currentquestionindex];
+           let questionNo = currentquestionindex + 1;
+           questionElement.innerHTML = questionNo + "." + currentquestion.question;
+
+           currentquestion.answer.forEach(answer =>{
+            const button = document.createElement('button');
+            button.innerHTML = answer.text;
+            button.classList.add('btn');
+            answerbutton.appendChild(button);
+            if (answer.correct) {
+                button.dataset.correct = answer.correct;
+            }
+            button.addEventListener('click', selectanswer);
+           })
+        }
+
+        function resetstate(){
+            nextbutton.style.display = 'none';
+            while(answerbutton.firstChild){
+                answerbutton.removeChild(answerbutton.firstChild)
+            }
+        }
+
+        function selectanswer(e){
+            const selectedbtn = e.target;
+            const iscorrect = selectedbtn.dataset.correct === 'true';
+            if (iscorrect) {
+                selectedbtn.classList.add('correct');
+                score ++;
+            }else {
+                selectedbtn.classList.add('incorrect');
+            }
+            Array.from(answerbutton.children).forEach(button =>{
+                if (button.dataset.correct === 'true') {
+                    button.classList.add('correct');
+                }
+                button.disabled = true;
+            });
+            nextbutton.style.display = 'block'
+        }
+
+        function showscore(){
+            resetstate();questionElement.innerHTML = `you scored ${score} out of the ${question.length}!`;
+            nextbutton.innerHTML = 'play again';
+            nextbutton.style.display = 'block'
+
+        }
+
+        function handlenextbutton(){
+            currentquestionindex ++;
+            if (currentquestionindex <question.length) {
+                showquestion()
+            }else {
+                showscore()
+            }
+        }
+
+        nextbutton.addEventListener('click', ()=>{
+            if (currentquestionindex < question.length) {
+                handlenextbutton();
+            }else{
+                startquiz();
+            }
+        })
+
+        startquiz()
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: poppins, sans-serif;
+}
+body{
+    background: black;
+}
+.app{
+   background: white;
+    width: 90%;
+    max-width: 600px;
+    margin: 100px auto 0;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  
+}
+.app h1{
+    font-size: 25px;
+    font-weight: 600;
+    color: rgb(5, 6, 7);
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 30px;
+}
+
+.quiz{
+    padding: 20px 0;
+}
+
+.quiz h2{
+    font-size: 20px;
+    font-weight: 600;
+
+    color: black;
+    margin-bottom: 15px;
+}
+
+.btn{
+    background: white;
+    color: black;
+    border: 2px solid black;
+    padding: 10px 15px;
+    font-size: 16px;
+    font-weight: 500;
+    border: solid black 2px;
+    border-radius: 5px;
+    margin: 10px 0 ;
+    text-align: left;
+    width: 100%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+}
+.btn:hover:not([disabled]){
+    background: #222;
+    color: white;
+}
+.btn:disabled{
+    cursor: no-drop;
+}
+
+#next-btn{
+    background: #001e4d;
+    color: white;
+    border: none;
+    font-weight: 500;
+    margin: 20px auto 0;
+    width: 150px;
+    border-radius: 4px;
+    display: block;
+    cursor: pointer;
+    padding: 10px;
+}
+.correct{
+    background: #4caf50 ;
+    
+  
+}
+.incorrect{
+    background: #f44336 ;
+    
+}
+
+/* services section css */
+
+#services{
+    padding: 30px 0;
+}
+.services-list{
+    display: grid;
+    grid-template-columns: repeat(auto-fit);
+}
